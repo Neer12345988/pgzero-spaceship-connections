@@ -31,8 +31,28 @@ def draw():
     i = 1
     for spaceship in spaceships:
         spaceship.draw()
+        screen.draw.text(str(i), (spaceship.pos[0], spaceship.pos[1] + 40))
+        i += 1
+    for line in lines:
+        screen.draw.line(line[0], line[1], ("green"))
+    if current_spaceship < num_spaceships:
+        total_time = time() - start_time
+        screen.draw.text(f"Time: {round(total_time, 1)}", (10, 10), fontsize = 30)
+    else:
+        screen.draw.text(f"Time: {round(total_time, 1)}", (10, 10), fontsize = 30)
 
 def update():
     pass
+
+def on_mouse_down(pos):
+    global current_spaceship, lines
+    if current_spaceship < num_spaceships:
+        if spaceships[current_spaceship].collidepoint(pos):
+            if current_spaceship > 0:
+                lines.append((spaceships[current_spaceship - 1].pos, spaceships[current_spaceship].pos))
+            current_spaceship += 1
+        else:
+            lines = []
+            current_spaceship = 0
 
 pgzrun.go()
